@@ -1,0 +1,164 @@
+/* energy.css */
+:root {
+  --color-bg: #fafbfc;
+  --color-card: #fff;
+  --color-text: #1a202c;
+  --color-accent: #3154d8;
+  --color-action: #f24e1e;
+  --card-shadow: 0 2px 20px rgba(0,0,0,0.07);
+}
+
+body[data-theme="dark"] {
+  --color-bg: #181b24;
+  --color-card: #23253b;
+  --color-text: #f1f1f1;
+  --color-accent: #57a1ff;
+  --color-action: #c46bd7;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background 0.3s, color 0.3s;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+#wrapper {
+  max-width: 1140px;
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 1rem 1rem 1rem;
+}
+
+nav .logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a, nav ul li button {
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+nav ul li a:hover, nav ul li button:hover {
+  background: var(--color-accent);
+  color: var(--color-card);
+}
+
+.card {
+  background: var(--color-card);
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  transition: background 0.3s;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-card {
+  min-width: 340px;
+  margin: 1rem;
+}
+
+.row-center {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+input, button {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 7px;
+  margin: 0.5rem 0;
+  border: 1px solid #e0e0e0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+input:focus {
+  border: 1.5px solid var(--color-accent);
+}
+
+button.action-btn {
+  background: var(--color-action);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+}
+
+button.action-btn:hover {
+  background: var(--color-accent);
+}
+
+#theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 22px;
+  cursor: pointer;
+  z-index: 9999;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-card);
+  box-shadow: 0 2px 12px #0003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+#theme-icon {
+  font-size: 1.6rem;
+}
+
+@media(max-width: 900px) {
+  .row-center {
+    flex-direction: column;
+  }
+  .dashboard-card {
+    max-width: 95vw;
+  }
+  nav {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+}
